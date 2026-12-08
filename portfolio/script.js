@@ -56,31 +56,33 @@
     reveals.forEach(el => el.classList.add('is-visible'));
   }
 
-  /* ---------- Portfolio Tabs & Shorts Slider ---------- */
+  /* ---------- Portfolio Tabs & Sliders ---------- */
   const tabs = document.querySelectorAll('.tab');
   const panels = document.querySelectorAll('.video-grid');
-  const shortsTrack = document.querySelector('.video-grid.is-shorts');
-  const shortsControls = document.getElementById('shortsControls');
-  const shortsPrev = document.getElementById('shortsPrev');
-  const shortsNext = document.getElementById('shortsNext');
+  const sliderPrev = document.getElementById('sliderPrev');
+  const sliderNext = document.getElementById('sliderNext');
+
+  const getActiveTrack = () => document.querySelector('.video-grid.is-active');
 
   const updateSliderButtons = () => {
-    if (!shortsTrack || !shortsPrev || !shortsNext) return;
-    const maxScroll = Math.max(0, shortsTrack.scrollWidth - shortsTrack.clientWidth);
-    shortsPrev.disabled = shortsTrack.scrollLeft <= 2;
-    shortsNext.disabled = shortsTrack.scrollLeft >= maxScroll - 2;
+    const track = getActiveTrack();
+    if (!track || !sliderPrev || !sliderNext) return;
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    sliderPrev.disabled = track.scrollLeft <= 2;
+    sliderNext.disabled = track.scrollLeft >= maxScroll - 2;
   };
 
-  const slideShorts = (dir) => {
-    if (!shortsTrack) return;
-    const firstCard = shortsTrack.querySelector('.vid-card');
+  const slideActiveTrack = (dir) => {
+    const track = getActiveTrack();
+    if (!track) return;
+    const firstCard = track.querySelector('.vid-card');
     const step = firstCard ? firstCard.getBoundingClientRect().width + 24 : 304;
-    shortsTrack.scrollBy({ left: dir * step, behavior: 'smooth' });
+    track.scrollBy({ left: dir * step, behavior: 'smooth' });
   };
 
-  shortsPrev?.addEventListener('click', () => slideShorts(-1));
-  shortsNext?.addEventListener('click', () => slideShorts(1));
-  shortsTrack?.addEventListener('scroll', updateSliderButtons, { passive: true });
+  sliderPrev?.addEventListener('click', () => slideActiveTrack(-1));
+  sliderNext?.addEventListener('click', () => slideActiveTrack(1));
+  panels.forEach(p => p.addEventListener('scroll', updateSliderButtons, { passive: true }));
   window.addEventListener('resize', updateSliderButtons);
   updateSliderButtons();
 
@@ -97,8 +99,7 @@
         if (src) frame.setAttribute('src', src);
       });
       panels.forEach(p => p.classList.toggle('is-active', p.dataset.panel === target));
-      if (shortsControls) shortsControls.hidden = target !== 'shorts';
-      if (target === 'shorts') requestAnimationFrame(updateSliderButtons);
+      requestAnimationFrame(updateSliderButtons);
     });
   });
 

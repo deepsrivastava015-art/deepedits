@@ -784,10 +784,6 @@ html[data-theme="light"] .hero-grain {
 }
 
 .video-grid.is-active {
-  display: grid;
-}
-
-.video-grid.is-shorts.is-active {
   display: flex;
   flex-wrap: nowrap;
   gap: 24px;
@@ -806,21 +802,22 @@ html[data-theme="light"] .hero-grain {
   scroll-snap-align: start;
 }
 
-.video-grid.is-shorts::-webkit-scrollbar {
+.video-grid.is-long .vid-card {
+  flex: 0 0 560px;
+  scroll-snap-align: start;
+}
+
+.video-grid::-webkit-scrollbar {
   height: 6px;
 }
 
-.video-grid.is-shorts::-webkit-scrollbar-track {
+.video-grid::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.video-grid.is-shorts::-webkit-scrollbar-thumb {
+.video-grid::-webkit-scrollbar-thumb {
   background: var(--line-strong);
   border-radius: 999px;
-}
-
-.video-grid.is-long {
-  grid-template-columns: repeat(2, 1fr);
 }
 
 @keyframes gridFade {
@@ -1408,6 +1405,10 @@ html[data-theme="light"] .hero-grain {
   .video-grid.is-shorts .vid-card {
     flex: 0 0 250px;
   }
+
+  .video-grid.is-long .vid-card {
+    flex: 0 0 460px;
+  }
 }
 
 @media (max-width: 720px) {
@@ -1446,8 +1447,8 @@ html[data-theme="light"] .hero-grain {
     flex: 0 0 230px;
   }
 
-  .video-grid.is-long {
-    grid-template-columns: 1fr;
+  .video-grid.is-long .vid-card {
+    flex: 0 0 min(86vw, 360px);
   }
 
   .field-row {
